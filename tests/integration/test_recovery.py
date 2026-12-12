@@ -146,3 +146,23 @@ def test_radio_silence_never_fabricates_stop(tmp_path: Path) -> None:
         store.save(b, event(1), t + 3900)
         assert status(store, b, t + 3900) == ("OFFLINE", "UNKNOWN")
         assert status(store, fleet()[1], t) == ("UNKNOWN", "UNKNOWN")
+
+
+def test_broker_failure_cannot_authorize_retirement(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from unittest.mock import MagicMock
+
+    broker = MagicMock()
+    broker.return_value.__enter__.return_value.send.side_effect = TimeoutError(
+        "not published"
+    )
+    monkeypatch.setattr("src.services.scenario.Broker", broker)
+    output = tmp_path / "aborted"
+    with pytest.raises(TimeoutError, match="not published"):
+        run(output, mqtt=True, count=1)
+    with closing(Journal(output / "M01.sqlite", BINDING)) as board:
+        for seq in (1, 8):
+            with pytest.raises(ValueError, match="future receipt"):
+                board.retire(11, RECEIPT.pack(1, 1, 1, seq))
+        assert len(board.pending()) == 8

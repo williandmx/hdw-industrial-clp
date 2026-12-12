@@ -91,14 +91,23 @@ def run(directory: Path, *, mqtt: bool = False, count: int = 25) -> list[dict]:
             with closing(Journal(path, b)) as board:
                 pending = board.pending()
                 _require(len(pending) == 8, "offline recovery")
-                for raw in pending:
-                    board.sent(raw)
-                # Deliver number 3 first, then a duplicate. Never skip a hole.
-                for index in (0, 2, 2, 1, 3, 4, 5, 6, 7):
-                    packet = envelope(b, pending[index])
+                # Transmit in order. The collector delays event 2 and sees 3 twice.
+                delayed = None
+                for index in (0, 1, 2, 2, 3, 4, 5, 6, 7):
+                    raw = pending[index]
+                    packet = envelope(b, raw)
                     if tx and rx:
                         tx.send(*packet)
                         packet = rx.receive()
+                    board.sent(raw)
+                    if index == 1:
+                        delayed = packet
+                        continue
+                    if index == 3 and delayed is not None:
+                        _require(
+                            ingest(store, b, *delayed, now=1800003000) == 3,
+                            "gap recovery",
+                        )
                     cursor = ingest(store, b, *packet, now=1800003000)
                     if index == 2:
                         _require(cursor == 1, "noncontiguous receipt")
