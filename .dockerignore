@@ -1,11 +1,12 @@
-.git
-.github
-.env
-.env.*
-!.env.example
-**/__pycache__
-**/node_modules
-.venv
-coverage
-htmlcov
-tests
+# Only the offline fixture is part of the image. The lab has local secrets.
+**
+!requirements.txt
+!src/
+!src/**/*.py
+!profiles/
+!profiles/bench.toml
+**/__pycache__/
+**/.local/
+**/.env*
+**/*.key
+**/*.sqlite*

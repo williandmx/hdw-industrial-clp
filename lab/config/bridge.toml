@@ -1,0 +1,34 @@
+[backend]
+type = "basic_station"
+
+[backend.basic_station]
+bind = ":3001"
+tls_cert = "/run/secrets/lns.crt"
+tls_key = "/run/secrets/lns.key"
+ca_cert = "/run/secrets/gateway-ca.crt"
+region = "AU915"
+frequency_min = 915000000
+frequency_max = 928000000
+
+[[backend.basic_station.concentrators]]
+[backend.basic_station.concentrators.multi_sf]
+frequencies = [916800000, 917000000, 917200000, 917400000,
+               917600000, 917800000, 918000000, 918200000]
+
+[backend.basic_station.concentrators.lora_std]
+frequency = 917500000
+bandwidth = 500000
+spreading_factor = 8
+
+[integration]
+marshaler = "protobuf"
+
+[integration.mqtt]
+event_topic_template = "au915_1/gateway/{{ .GatewayID }}/event/{{ .EventType }}"
+state_topic_template = "au915_1/gateway/{{ .GatewayID }}/state/{{ .StateType }}"
+command_topic_template = "au915_1/gateway/{{ .GatewayID }}/command/#"
+
+[integration.mqtt.auth.generic]
+servers = ["tcp://mosquitto:1883"]
+username = "bridge"
+password = "$BRIDGE_PASSWORD"

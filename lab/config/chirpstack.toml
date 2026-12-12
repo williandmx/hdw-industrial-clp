@@ -1,0 +1,54 @@
+# Rendered locally by lab.sh. These variables contain generated values.
+[postgresql]
+dsn = "postgresql://chirpstack:$DB_PASSWORD@postgres/chirpstack?sslmode=disable"
+
+[redis]
+servers = ["redis://redis/"]
+
+[network]
+net_id = "000000"
+enabled_regions = ["au915_1"]
+
+[api]
+bind = "0.0.0.0:8080"
+secret = "$API_SECRET"
+
+[gateway]
+allow_unknown_gateways = false
+
+[integration]
+enabled = ["mqtt"]
+
+[integration.mqtt]
+server = "tcp://mosquitto:1883/"
+username = "chirpstack"
+password = "$SERVER_PASSWORD"
+json = true
+qos = 1
+
+[[regions]]
+id = "au915_1"
+description = "AU915 FSB2 (channels 8–15 + 65)"
+common_name = "AU915"
+
+[regions.gateway]
+force_gws_private = true
+
+[regions.gateway.backend]
+enabled = "mqtt"
+
+[regions.gateway.backend.mqtt]
+topic_prefix = "au915_1"
+server = "tcp://mosquitto:1883/"
+username = "chirpstack"
+password = "$SERVER_PASSWORD"
+
+[regions.network]
+installation_margin = 10
+rx1_delay = 1
+rx1_dr_offset = 0
+rx2_dr = 8
+rx2_frequency = 923300000
+min_dr = 3
+max_dr = 5
+enabled_uplink_channels = [8, 9, 10, 11, 12, 13, 14, 15, 65]

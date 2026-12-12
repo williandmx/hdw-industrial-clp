@@ -1,13 +1,14 @@
-# src
+# Linux station simulator
 
-Pre-configured layered structure. Rename layers to match your stack (for example `api/` → `components/` in a React app), but keep one responsibility per layer.
+Run `make demo` from the repository root. The fixture does not open a serial device or provide an actuator interface.
 
-| Folder | Layer | Responsibility |
-|---|---|---|
-| `api/` | Presentation | Routes, controllers, views, CLI |
-| `services/` | Application | Use cases and business rules |
-| `models/` | Domain | Entities, schemas, domain logic |
-| `repositories/` | Infrastructure | DB, HTTP clients, queues, external APIs |
-| `config/` | Configuration | Settings from environment variables |
-
-Dependencies flow top → bottom, never upward.
+| Layer | Responsibility |
+|---|---|
+| `__main__.py` | Command-line arguments and JSON report |
+| `services/station.py` | Synthetic reader, policy, order matching, freshness and lease |
+| `services/rtu.py` | Request framing, CRC, timing and access checks |
+| `services/scenario.py` | PLC fixture, two operating segments, restart and delivery replay |
+| `services/ingestion.py` | Binding validation, envelope conversion and time accounting |
+| `models/wire.py` | Mailbox, radio event and receipt formats |
+| `config/bench.py` | Isolated synthetic installation inventory from the bench profile |
+| `repositories/` | SQLite board journal, synthetic final authority and loopback MQTT I/O |

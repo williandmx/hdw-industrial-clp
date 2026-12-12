@@ -1,19 +1,12 @@
-# Base Dockerfile — adapt the base image and command to your stack.
-FROM python:3.12-slim
-
+FROM python:3.12-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
-
 WORKDIR /app
-
-COPY . .
-
-RUN if [ -f requirements.txt ]; then pip install --no-cache-dir -r requirements.txt; fi \
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir -r requirements.txt \
     && useradd --create-home --uid 1000 app
-
+COPY src/ src/
+COPY profiles/ profiles/
 USER app
-
-EXPOSE 8000
-
-# Replace with your application's entrypoint.
-CMD ["python", "-m", "src"]
+ENTRYPOINT ["python", "-m", "src"]
+CMD ["/home/app/observations"]

@@ -1,0 +1,9 @@
+# Local synthetic application only, no keys or physical device identifiers.
+application_id = "00000000-0000-4000-8000-000000000025"
+stations = 25
+epoch = 1
+journal_limit = 16000
+uplink_port = 10
+receipt_port = 11
+region = "au915_1"
+channels = [8,9,10,11,12,13,14,15,65]

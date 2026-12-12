@@ -1,0 +1,19 @@
+user bridge
+topic write au915_1/gateway/+/event/+
+topic write au915_1/gateway/+/state/+
+topic read au915_1/gateway/+/command/#
+
+user chirpstack
+topic read au915_1/gateway/+/event/+
+topic read au915_1/gateway/+/state/+
+topic write au915_1/gateway/+/command/+
+topic write application/+/device/+/event/+
+topic read application/+/device/+/command/down
+
+user ingest
+topic read application/+/device/+/event/up
+topic write application/+/device/+/command/down
+
+user simulator
+topic write application/+/device/+/event/up
+topic read application/+/device/+/command/down
