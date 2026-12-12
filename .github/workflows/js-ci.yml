@@ -1,0 +1,75 @@
+# .github/workflows/js-ci.yml
+# JavaScript / TypeScript lint + test (guide section 5.3).
+# Jobs are skipped automatically until a package.json exists,
+# so a project created from this template is green out of the box.
+name: JS/TS CI
+
+on:
+  pull_request:
+    paths:
+      - '**.js'
+      - '**.ts'
+      - '**.tsx'
+      - '**.jsx'
+      - 'package.json'
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      node: ${{ steps.check.outputs.node }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          if [ -f package.json ] && [ -f package-lock.json ]; then
+            echo "node=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "node=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  lint:
+    needs: detect
+    if: needs.detect.outputs.node == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - name: Lint
+        run: npx eslint src/ --max-warnings=0
+      - name: Type check
+        if: hashFiles('tsconfig.json') != ''
+        run: npx tsc --noEmit
+
+  test:
+    needs: [detect, lint]
+    if: needs.detect.outputs.node == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - name: Run tests
+        run: npx jest --coverage --coverageThreshold='{"global":{"branches":60,"functions":70,"lines":70}}'
+
+  architecture-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for console.log in production code
+        run: |
+          if grep -rn "console\.log\|console\.debug" src/ --include="*.ts" --include="*.tsx" --include="*.js" --include="*.jsx" | grep -v "// allowed" | grep -v ".test." | grep -v ".spec."; then
+            echo "::error::Remove console.log/debug from production code."
+            exit 1
+          fi
+          echo "No console.log violations found."

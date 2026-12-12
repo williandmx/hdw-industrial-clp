@@ -1,0 +1,19 @@
+# .github/labeler.yml
+python:
+  - changed-files:
+    - any-glob-to-any-file: '**/*.py'
+javascript:
+  - changed-files:
+    - any-glob-to-any-file: '**/*.{js,ts,tsx,jsx}'
+tlpp:
+  - changed-files:
+    - any-glob-to-any-file: '**/*.tlpp'
+docker:
+  - changed-files:
+    - any-glob-to-any-file: 'Dockerfile*'
+docs:
+  - changed-files:
+    - any-glob-to-any-file: '**/*.md'
+ci:
+  - changed-files:
+    - any-glob-to-any-file: '.github/**'

@@ -1,0 +1,18 @@
+# .github/workflows/auto-label.yml
+# Auto-label PRs by changed paths (guide section 5.5). Rules live in .github/labeler.yml.
+name: Auto Label
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/labeler@v5
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,27 @@
+# .github/workflows/docker-validate.yml
+# Docker build validation (guide section 5.4).
+name: Docker Validation
+
+on:
+  pull_request:
+    paths:
+      - 'Dockerfile'
+      - 'docker-compose*.yml'
+      - '.dockerignore'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint Dockerfile
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile
+
+      - name: Build image (no push)
+        run: docker build -t test-build:pr-${{ github.event.number }} .

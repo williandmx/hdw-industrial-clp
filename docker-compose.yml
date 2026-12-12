@@ -1,0 +1,11 @@
+# Local development environment. Add databases, queues, etc. as extra services.
+services:
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - ./src:/app/src

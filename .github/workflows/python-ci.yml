@@ -1,0 +1,85 @@
+# .github/workflows/python-ci.yml
+# Python lint + test (guide section 5.2).
+# Jobs are skipped automatically until the repository actually contains Python code,
+# so a project created from this template is green out of the box.
+name: Python CI
+
+on:
+  pull_request:
+    paths:
+      - '**.py'
+      - 'pyproject.toml'
+      - 'requirements*.txt'
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      python: ${{ steps.check.outputs.python }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          if [ -n "$(find src tests -name '*.py' 2>/dev/null | head -1)" ]; then
+            echo "python=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "python=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  lint:
+    needs: detect
+    if: needs.detect.outputs.python == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install ruff mypy
+
+      - name: Lint with Ruff
+        run: ruff check src/ --output-format=github
+
+      - name: Type check with mypy
+        run: mypy src/ --ignore-missing-imports
+
+  test:
+    needs: [detect, lint]
+    if: needs.detect.outputs.python == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if [ -f pyproject.toml ]; then pip install -e .; fi
+          pip install pytest pytest-cov
+
+      - name: Run tests
+        run: pytest tests/ --cov=src --cov-report=term-missing --cov-fail-under=70
+
+  architecture-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check layer violations
+        run: |
+          echo "Checking for database imports in API layer..."
+          if grep -rn "import.*sqlalchemy\|from.*models.*import" src/api/ --include="*.py" 2>/dev/null; then
+            echo "::error::API layer must not import database models directly. Use services."
+            exit 1
+          fi
+          echo "No layer violations found."

@@ -1,0 +1,45 @@
+# .github/workflows/pr-validation.yml
+# Universal PR validation (guide section 5.1): Conventional Commit title + non-empty description.
+name: PR Validation
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  validate-pr-title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Conventional Commit title
+        uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            refactor
+            chore
+            docs
+            test
+            style
+            perf
+          requireScope: false
+          subjectPattern: ^[a-z].+$
+          subjectPatternError: |
+            The PR title "{subject}" must start with a lowercase letter.
+
+  validate-pr-body:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check PR description is not empty
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.pull_request.body || '';
+            if (body.trim().length < 20) {
+              core.setFailed('PR description is too short. Please fill out the template.');
+            }
