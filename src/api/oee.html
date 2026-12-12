@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HDW · OEE</title>
+  <link rel="stylesheet" href="/oee.css">
+  <script src="/oee.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <div class="brand">
+      <svg viewBox="0 0 38 36" aria-hidden="true" width="34" height="32">
+        <path d="M1 8 18 0v8L1 16zM1 19l17-8v8L1 27zM8 27l10-5v8l-10 5z" fill="#45dfbb"/>
+        <path d="m21 0 16 8v19l-16 8v-8l9-4V12l-9-4z" fill="white"/>
+      </svg>
+      <strong>HDW</strong><span data-text="brand"></span>
+    </div>
+    <div class="tools">
+      <span id="source"></span>
+      <button id="locale" type="button"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1 data-text="title"></h1>
+      <p class="muted"><span data-text="subtitle"></span> · <span id="updated"></span></p>
+    </div>
+    <div class="actions">
+      <button id="refresh" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 1 0-2.5 7.4M21 4v7h-7"/></svg>
+        <span data-text="refresh"></span>
+      </button>
+      <a id="export" href="/export.csv" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        <span data-text="export"></span>
+      </a>
+    </div>
+  </div>
+  <div id="error" hidden role="alert"></div>
+  <div id="data" hidden>
+    <section class="panel summary" aria-label="OEE">
+      <div class="hero">
+        <svg class="dial" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="42" pathLength="100"/>
+          <circle id="arc" cx="50" cy="50" r="42" pathLength="100" stroke-dasharray="0 100"/>
+          <text x="50" y="56" text-anchor="middle">OEE</text>
+        </svg>
+        <div><div class="label" data-text="aggregate"></div><strong id="score"></strong><p id="coverage"></p></div>
+      </div>
+      <div id="factors"></div>
+    </section>
+    <div class="columns">
+      <section class="panel directory">
+        <div class="section-title">
+          <h2 data-text="stations"></h2>
+          <input id="filter" type="search" maxlength="24" autocomplete="off">
+        </div>
+        <div class="tabs" id="tabs"></div>
+        <table>
+          <thead>
+            <tr>
+              <th data-text="machine"></th><th data-text="state"></th>
+              <th class="order" data-text="order"></th><th class="runtime" data-text="run"></th>
+              <th class="parts" data-text="parts"></th><th>OEE</th>
+            </tr>
+          </thead>
+          <tbody id="list"></tbody>
+        </table>
+        <p id="empty" data-text="empty" hidden></p>
+      </section>
+      <aside id="side" class="panel"></aside>
+    </div>
+  </div>
+</main>
+<dialog id="modal">
+  <form method="dialog"><button id="close" type="submit" autofocus>×</button></form>
+  <div id="sheet"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,5 @@
+.pio/
+.pioenvs/
+.pio-cache/
+config.local.h
+data/

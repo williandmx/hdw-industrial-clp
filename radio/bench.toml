@@ -1,0 +1,127 @@
+# Synthetic application only. Store site registries outside Git.
+application_id = "00000000-0000-4000-8000-0000000000b1"
+
+[[device]]
+eui = "02b1000000000001"
+station = 1
+epoch = 1
+
+[[device]]
+eui = "02b1000000000002"
+station = 2
+epoch = 1
+
+[[device]]
+eui = "02b1000000000003"
+station = 3
+epoch = 1
+
+[[device]]
+eui = "02b1000000000004"
+station = 4
+epoch = 1
+
+[[device]]
+eui = "02b1000000000005"
+station = 5
+epoch = 1
+
+[[device]]
+eui = "02b1000000000006"
+station = 6
+epoch = 1
+
+[[device]]
+eui = "02b1000000000007"
+station = 7
+epoch = 1
+
+[[device]]
+eui = "02b1000000000008"
+station = 8
+epoch = 1
+
+[[device]]
+eui = "02b1000000000009"
+station = 9
+epoch = 1
+
+[[device]]
+eui = "02b100000000000a"
+station = 10
+epoch = 1
+
+[[device]]
+eui = "02b100000000000b"
+station = 11
+epoch = 1
+
+[[device]]
+eui = "02b100000000000c"
+station = 12
+epoch = 1
+
+[[device]]
+eui = "02b100000000000d"
+station = 13
+epoch = 1
+
+[[device]]
+eui = "02b100000000000e"
+station = 14
+epoch = 1
+
+[[device]]
+eui = "02b100000000000f"
+station = 15
+epoch = 1
+
+[[device]]
+eui = "02b1000000000010"
+station = 16
+epoch = 1
+
+[[device]]
+eui = "02b1000000000011"
+station = 17
+epoch = 1
+
+[[device]]
+eui = "02b1000000000012"
+station = 18
+epoch = 1
+
+[[device]]
+eui = "02b1000000000013"
+station = 19
+epoch = 1
+
+[[device]]
+eui = "02b1000000000014"
+station = 20
+epoch = 1
+
+[[device]]
+eui = "02b1000000000015"
+station = 21
+epoch = 1
+
+[[device]]
+eui = "02b1000000000016"
+station = 22
+epoch = 1
+
+[[device]]
+eui = "02b1000000000017"
+station = 23
+epoch = 1
+
+[[device]]
+eui = "02b1000000000018"
+station = 24
+epoch = 1
+
+[[device]]
+eui = "02b1000000000019"
+station = 25
+epoch = 1
