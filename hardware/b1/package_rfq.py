@@ -2,6 +2,7 @@
 
 import csv
 import hashlib
+import re
 import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -55,6 +56,25 @@ def bill(root: Path) -> None:
         writer.writerows(grouped)
 
 
+def check_tabs(parts: list[dict[str, str]], drills: str) -> None:
+    """Require all four routed slots at manufacturer offsets from each pin 1."""
+    # The position CSV and Excellon files both have +Y up, opposite KiCad's top view.
+    routes = re.findall(
+        r"G00X([-\d.]+)Y([-\d.]+)\s+M15\s+G01X([-\d.]+)Y([-\d.]+)\s+M16",
+        drills,
+    )
+    actual = {tuple(round(float(coord), 3) for coord in route) for route in routes}
+    expected = set()
+    for part in parts:
+        if part["Ref"] in ("PS1", "PS2"):
+            validate(float(part["Rot"]) == 0, "Recheck rotated converter slot offsets")
+            center = float(part["PosY"]) - 1.1
+            for dx in (-3.21, 8.29):
+                x = round(float(part["PosX"]) + dx, 3)
+                expected.add((x, round(center + 0.95, 3), x, round(center - 0.95, 3)))
+    validate(len(expected) == 4 and actual == expected, "Converter case tab alignment")
+
+
 def pack(root: Path) -> None:
     """Fail before replacing a previous package if any B1 export is incomplete."""
     fab = root / "fabrication"
@@ -64,6 +84,7 @@ def pack(root: Path) -> None:
     validate(len(list(fab.glob("*.gbr"))) == 9, "Expected nine Gerber layers")
     validate((fab / "HDW-B1-PTH.drl").stat().st_size > 0, "Missing PTH drill")
     bill(root)
+    check_tabs(rows(root / "assembly" / "all.csv"), drills)
     published = Path(__file__).with_name("BOM-100.csv")
     validate(
         rows(root / "assembly" / "BOM-100.csv") == rows(published),

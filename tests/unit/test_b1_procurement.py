@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from hardware.b1.check_pins import check
-from hardware.b1.package_rfq import bill, rows
+from hardware.b1.package_rfq import bill, check_tabs, rows
 
 BOARD = Path(__file__).resolve().parents[2] / "hardware" / "b1"
 
@@ -47,3 +47,18 @@ def test_swapped_run_input_rejected(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="RUN_P"):
         check(file)
+
+
+def test_case_slots_are_below_converter_pin_row_in_top_view() -> None:
+    parts = [
+        {"Ref": "PS1", "Rot": "0", "PosX": "165", "PosY": "-138.8"},
+        {"Ref": "PS2", "Rot": "0", "PosX": "191", "PosY": "-138.8"},
+    ]
+    routes = "".join(
+        f"G00X{x}Y-138.95\nM15\nG01X{x}Y-140.85\nM16\n"
+        for x in (161.79, 173.29, 187.79, 199.29)
+    )
+    check_tabs(parts, routes)
+    parts[0]["PosY"] = "-141"
+    with pytest.raises(ValueError, match="case tab alignment"):
+        check_tabs(parts, routes)
