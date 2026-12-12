@@ -1,0 +1,23 @@
+# Compose override. Relative paths are resolved against lab/compose.yml.
+services:
+  postgres:
+    volumes:
+      - ../radio/.local/pg-password:/run/secrets/pg-password:ro
+      - ../radio/.local/db-password:/run/secrets/db-password:ro
+  mosquitto:
+    ports: !override ["127.0.0.1:21883:1883"]
+    volumes:
+      - ../radio/.local/pilot.acl:/mosquitto/config/acl:ro
+      - ../radio/.local/mqtt.passwd:/run/secrets/mqtt.passwd:ro
+  chirpstack:
+    ports: !override ["127.0.0.1:28080:8080"]
+    volumes:
+      - ../radio/.local/chirpstack.toml:/etc/chirpstack/chirpstack.toml:ro
+      - ../radio/.local/admin-password:/run/secrets/admin-password:ro
+  gateway-bridge:
+    ports: !override ["${B1_BIND:?initialize pilot first}:3001:3001"]
+    volumes:
+      - ../radio/.local/bridge.toml:/etc/chirpstack-gateway-bridge/bridge.toml:ro
+      - ../radio/.local/lns.crt:/run/secrets/lns.crt:ro
+      - ../radio/.local/lns.key:/run/secrets/lns.key:ro
+      - ../radio/.local/gateway-ca.crt:/run/secrets/gateway-ca.crt:ro
