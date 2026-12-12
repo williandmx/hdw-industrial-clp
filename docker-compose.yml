@@ -1,11 +1,10 @@
-# Local development environment. Add databases, queues, etc. as extra services.
+# One-shot, offline run. The separate network lab lives in lab/compose.yml.
+name: hdw-clp-demo
 services:
   app:
     build: .
-    env_file:
-      - path: .env
-        required: false
-    ports:
-      - "${APP_PORT:-8000}:8000"
-    volumes:
-      - ./src:/app/src
+    network_mode: none
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

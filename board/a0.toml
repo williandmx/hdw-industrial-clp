@@ -1,0 +1,119 @@
+# Station board, engineering proposal. No deployment identities or credentials.
+schema = 1
+revision = "A0"
+mcu = "STM32F446RET6"
+package = "LQFP64"
+
+# [U1 port, package pad, pin function, direction at U1, logical destinations]
+# "od" means open-drain. For active-low inputs and outputs see the _N suffix.
+# Connections identify endpoints across any protection, gating or translation.
+[pins]
+USART1_TX   = ["PA9",  42, "AF7",  "out",    "U2.D"]
+USART1_RX   = ["PA10", 43, "AF7",  "in",     "U2.R"]
+PLC_DIR     = ["PB0",  26, "GPIO", "out",    "U2.DE U2.RE_N"]
+USART3_TX   = ["PC10", 51, "AF7",  "out",    "DNP"]
+USART3_RX   = ["PC11", 52, "AF7",  "in",     "DNP"]
+AUX_DIR     = ["PB1",  27, "GPIO", "out",    "DNP"]
+UART4_TX    = ["PA0",  14, "AF8",  "out",    "U3.TIN"]
+UART4_RX    = ["PA1",  15, "AF8",  "in",     "U3.ROUT"]
+USART6_TX   = ["PC6",  37, "AF8",  "out",    "U4.9"]
+USART6_RX   = ["PC7",  38, "AF8",  "in",     "U4.10"]
+RADIO_RST_N = ["PD2",  54, "GPIO", "out-od", "U4.17"]
+SPI1_SCK    = ["PA5",  21, "AF5",  "out",    "J5.3"]
+SPI1_MISO   = ["PA6",  22, "AF5",  "in",     "J5.6"]
+SPI1_MOSI   = ["PA7",  23, "AF5",  "out",    "J5.5"]
+NFC_CS_N    = ["PA4",  20, "GPIO", "out",    "J5.7"]
+NFC_BUSY    = ["PC0",   8, "GPIO", "in",     "J5.8"]
+NFC_IRQ     = ["PC1",   9, "GPIO", "in",     "J5.9"]
+NFC_RST_N   = ["PC2",  10, "GPIO", "out",    "J5.10"]
+SPI2_SCK    = ["PB13", 34, "AF5",  "out",    "U8.SCK U9.CLK"]
+SPI2_MISO   = ["PB14", 35, "AF5",  "in",     "U8.SO U9.DO"]
+SPI2_MOSI   = ["PB15", 36, "AF5",  "out",    "U8.SI U9.DI"]
+NOR_CS_N    = ["PB12", 33, "GPIO", "out",    "U9.CS_N"]
+FRAM_CS_N   = ["PB6",  58, "GPIO", "out",    "U8.CS_N"]
+I2C1_SCL    = ["PB8",  61, "AF4",  "io-od",  "U7.SCL U10.SCL"]
+I2C1_SDA    = ["PB9",  62, "AF4",  "io-od",  "U7.SDA U10.SDA"]
+I2C3_SCL    = ["PA8",  41, "AF4",  "io-od",  "U6.29"]
+I2C3_SDA    = ["PC9",  40, "AF4",  "io-od",  "U6.5"]
+SAM_RST_N   = ["PB7",  59, "GPIO", "out-od", "U6.22"]
+PFAIL_N     = ["PC4",  24, "GPIO", "in",     "U17.UV"]
+WDI         = ["PC5",  25, "GPIO", "out",    "U18.WDI"]
+LED_LINK    = ["PC8",  39, "GPIO", "out",    "J7.LINK"]
+LED_CARD    = ["PC12", 53, "GPIO", "out",    "J7.CARD"]
+LED_FAULT   = ["PB5",  57, "GPIO", "out",    "J7.FAULT"]
+BUZZER      = ["PB10", 29, "GPIO", "out",    "J7.BUZZER"]
+USART2_TX   = ["PA2",  16, "AF7",  "out",    "J8.TX"]
+USART2_RX   = ["PA3",  17, "AF7",  "in",     "J8.RX"]
+SWDIO       = ["PA13", 46, "AF0",  "io",     "J8.SWDIO"]
+SWCLK       = ["PA14", 49, "AF0",  "in",     "J8.SWCLK"]
+
+# Board-side positions beginning at 1. J4 uses bipolar RS-232 and external power.
+[connectors]
+J1 = ["VIN_POS", "VIN_NEG"]
+J2 = ["D1_POS", "D0_NEG", "ISO_PLC_COM", "SHIELD"]
+J4 = ["QR_TX", "QR_RX", "ISO_QR_COM", "SHIELD"]
+J5 = ["SW_3V3", "GND", "SPI1_SCK", "GND", "SPI1_MOSI", "SPI1_MISO",
+      "NFC_CS_N", "NFC_BUSY", "NFC_IRQ", "NFC_RST_N"]
+
+# No pad ordering committed for these headers. S1 bypasses the PCB.
+[interfaces]
+J3 = "unpopulated"
+J6 = "reserved"
+J7 = "indicators"
+J8 = "restricted_service"
+J9 = "reserved"
+J10 = "RF_50_ohm"
+S1 = "PLC_I0_NO"
+
+[serial]
+USART1 = ["RS485_RTU_SERVER", 19200, "8E1"]
+UART4 = ["RS232_QR", 9600, "8N1"]
+USART6 = ["WIO_E5_AT", 9600, "8N1"]
+USART2 = "service_disabled"
+USART3 = "unpopulated"
+
+[rtu]
+version = 1
+read = [3, 0, 20]       # function, zero-based start, exact word count
+write = [16, 100, 20]
+max_gap_ns = 859375
+min_silence_ns = 2010000
+response_limit_ms = 100
+poll_ms = 250
+
+[badge]
+challenge_ms = 250
+timeout_ms = 1000
+refresh_ms = 500
+lease_ms = 1500
+
+[qr]
+prefix = "WO1-"
+suffix_byte = 13
+record_bytes = 37
+timeout_ms = 500
+
+[spi]
+# [mode, maximum initial bench clock in Hz, bit order]. Separate software selects.
+SPI1 = [0, 1000000, "MSB"]
+SPI2 = [0, 1000000, "MSB"]
+
+[storage]
+fram_kib = 256
+nor_mib = 16
+journal_mib = 12
+slot_bytes = 512
+hold_up_target_ms = 100
+
+[radio]
+region = "au915_1"
+channels = [8,9,10,11,12,13,14,15,65]
+activation = "OTAA"
+class = "A"
+adr = true
+min_dr = 3
+max_dr = 5
+uplink_port = 10
+uplink_bytes = 32
+receipt_port = 11
+receipt_bytes = 10

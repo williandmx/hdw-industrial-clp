@@ -38,3 +38,9 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Lab identities and local observations
+*.sqlite*
+*.env
+!*.env.example
+**/.local/
