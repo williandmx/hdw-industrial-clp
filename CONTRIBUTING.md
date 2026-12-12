@@ -16,7 +16,7 @@ One long-lived branch, `main`, which is always deployable. All work happens in s
 | `test/` | Adding or fixing tests | `test/auth-unit-tests` |
 | `hotfix/` | Critical production fix | `hotfix/null-pointer-crash` |
 
-`main` is protected: pull request required (no direct push), at least 1 approval, status checks must pass, branch up to date with `main`, linear history (squash merge).
+Changes to `main` require a pull request, independent review, passing checks and an up-to-date branch. Use squash merge to preserve linear history. Respect all additional GitHub branch rules.
 
 ## 2. Commits — Conventional Commits
 
@@ -56,7 +56,9 @@ Non-negotiable rules:
 
 - PR title follows Conventional Commits (checked by CI) and the PR template is filled out.
 - Reviewers check, in order: correctness, architecture, security, tests, readability, performance.
-- Merge requires: 1 approval, all CI checks green, description filled, no unresolved comments, branch up to date. Merge with **squash**.
+- For agent-authored work, delegate review and **squash merge** to a separate subagent that did not contribute to the change. The owner authorizes that reviewer to merge after it records a favorable review, verifies the completed description, resolves or verifies resolution of all findings, confirms all applicable checks pass and confirms the branch is up to date. Human-authored changes require one independent approval.
+- Record the reviewer type, reviewed commit, checks and findings on the PR. If agents share a GitHub identity, use a review comment and identify it as an agent review. This satisfies the project review policy only. Any GitHub-required approval still needs an eligible account. Never bypass protections.
+- The reviewer must merge the exact reviewed head SHA. Review new commits and recheck CI before retrying if the head or base changes. Respect any more specific owner instruction to hold a merge.
 
 ## 5. CI/CD
 

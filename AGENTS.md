@@ -7,7 +7,7 @@ These rules apply to every AI agent (Codex, Copilot, Cursor, Claude, Grok, etc.)
 1. **One issue = one pull request.** New work discovered along the way becomes a new issue, not a bigger PR.
 2. **Short-lived branches** named with a prefix: `feat/`, `fix/`, `refactor/`, `chore/`, `docs/`, `test/`, `hotfix/` (e.g. `feat/123-user-auth`).
 3. **Never push to `main`** (or force-push any shared branch) without explicit permission from the repository owner. All changes go through a PR.
-4. **Squash merge** only. Do not merge your own PR unless the owner explicitly asks.
+4. **Delegate review and squash merge** to a separate subagent that did not author the change. Follow the review policy in CONTRIBUTING.md. The implementing agent must not merge its own work.
 5. Reference the issue in the PR body (`Closes #123`) and fill out the PR template completely.
 
 ## Commits
