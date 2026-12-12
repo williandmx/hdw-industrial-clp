@@ -5,11 +5,18 @@ from pathlib import Path
 from struct import pack
 
 from src.config.bench import Binding, fleet
-from src.models.wire import MAILBOX, Kind
+from src.models.wire import MAILBOX, Event, Kind
 from src.repositories.broker import Broker
 from src.repositories.events import EventStore
 from src.repositories.journal import Journal
-from src.services.ingestion import account, decode_downlink, downlink, envelope, ingest
+from src.services.ingestion import (
+    account,
+    decode_downlink,
+    downlink,
+    envelope,
+    ingest,
+    status,
+)
 from src.services.rtu import frame, handle
 from src.services.station import SNAPSHOT, bench_station
 
@@ -104,6 +111,16 @@ def run(directory: Path, *, mqtt: bool = False, count: int = 25) -> list[dict]:
                     packet = tx.receive()
                 store.published(b, receipt)
                 board.retire(11, decode_downlink(b, *packet))
+                pulse = Event(
+                    Kind.HEARTBEAT, 0, b.epoch, cursor, 1800003002, 0, 0, 0, 0, 6300
+                )
+                packet = envelope(b, pulse.encode())
+                if tx and rx:
+                    tx.send(*packet)
+                    packet = rx.receive()
+                ingest(store, b, *packet, now=pulse.utc)
+                link, feedback = status(store, b, pulse.utc)
+                _require((link, feedback) == ("ONLINE", "STOP"), "heartbeat")
                 totals = account(store.history(b))
                 _require(
                     not board.pending()
@@ -116,7 +133,9 @@ def run(directory: Path, *, mqtt: bool = False, count: int = 25) -> list[dict]:
                         "station": f"M{b.station:02}",
                         "events": cursor,
                         "run_seconds": totals.seconds,
-                        "pending": 0,
+                        "pending": len(board.pending()),
+                        "connectivity": link,
+                        "observed_feedback": feedback,
                         "badge_removed": True,
                     }
                 )

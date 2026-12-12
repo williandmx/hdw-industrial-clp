@@ -1,6 +1,5 @@
 """Crash, replay, gap, corruption and end-to-end synthetic bench cases."""
 
-import json
 from contextlib import closing
 from dataclasses import replace
 from pathlib import Path
@@ -11,7 +10,7 @@ from src.config.bench import fleet
 from src.models.wire import MAILBOX, RECEIPT, Event, Kind
 from src.repositories.events import EventStore
 from src.repositories.journal import Journal
-from src.services.ingestion import envelope, ingest
+from src.services.ingestion import envelope, ingest, status
 from src.services.scenario import run
 
 BINDING = fleet()[0]
@@ -127,4 +126,23 @@ def test_entire_fleet(tmp_path: Path) -> None:
     )
     with pytest.raises(FileExistsError):
         run(tmp_path / "fleet")
-    assert json.dumps(rows)
+    assert all(
+        r["connectivity"] == "ONLINE" and r["observed_feedback"] == "STOP" for r in rows
+    )
+
+
+def test_radio_silence_never_fabricates_stop(tmp_path: Path) -> None:
+    b = BINDING
+    pulse = replace(event(0), kind=Kind.HEARTBEAT, feedback=0x307)
+    t = pulse.utc
+    with closing(EventStore(tmp_path / "sink")) as store:
+        assert status(store, b, t) == ("UNKNOWN", "UNKNOWN")
+        assert store.save(b, pulse, t) == 0
+        assert not store.history(b) and not store.receipt(b, t + 4000)
+        assert status(store, b, t) == ("ONLINE", "RUN")
+        store.save(b, replace(pulse, feedback=0, utc=t - 10), t + 50)
+        assert status(store, b, t + 50) == ("ONLINE", "RUN")
+        assert status(store, b, t + 2100) == ("STALE", "UNKNOWN")
+        store.save(b, event(1), t + 3900)
+        assert status(store, b, t + 3900) == ("OFFLINE", "UNKNOWN")
+        assert status(store, fleet()[1], t) == ("UNKNOWN", "UNKNOWN")

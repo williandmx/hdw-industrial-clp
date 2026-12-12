@@ -20,6 +20,8 @@ class EventStore:
             CREATE TABLE IF NOT EXISTS cursors(
                 stream TEXT PRIMARY KEY, head INTEGER DEFAULT 0, frozen INTEGER DEFAULT 0,
                 published INTEGER DEFAULT 0, since INTEGER, due INTEGER DEFAULT 0);
+            CREATE TABLE IF NOT EXISTS snapshots(
+                stream TEXT PRIMARY KEY, utc INTEGER, received INTEGER, raw BLOB);
             CREATE TABLE IF NOT EXISTS conflicts(stream TEXT, seq INTEGER, raw BLOB);
         """)
 
@@ -47,6 +49,14 @@ class EventStore:
             if frozen:
                 raise ValueError("quarantined stream")
             if not event.kind:
+                if event.quality in (0, 1) and event.utc <= now and seq >= head:
+                    self.db.execute(
+                        """INSERT INTO snapshots VALUES (?,?,?,?)
+                        ON CONFLICT(stream) DO UPDATE SET utc=excluded.utc,
+                        received=excluded.received, raw=excluded.raw
+                        WHERE excluded.utc>snapshots.utc""",
+                        (key, event.utc, now, raw),
+                    )
                 return head
             previous = self.db.execute(
                 "SELECT raw FROM events WHERE stream=? AND seq=?", (key, seq)
@@ -97,6 +107,15 @@ class EventStore:
                 "UPDATE cursors SET published=head,since=NULL,due=0 WHERE stream=?",
                 (self._key(b),),
             )
+
+    def latest(self, b: Binding) -> Event | None:
+        """Read the latest trusted heartbeat independently of replayed events."""
+        row = self.db.execute(
+            """SELECT raw FROM snapshots JOIN cursors USING(stream)
+            WHERE stream=? AND frozen=0""",
+            (self._key(b),),
+        ).fetchone()
+        return Event.parse(row[0]) if row else None
 
     def history(self, b: Binding) -> list[Event]:
         """Project only contiguous and non-quarantined history."""

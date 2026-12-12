@@ -122,3 +122,16 @@ def account(history: list[Event]) -> Totals:
                 uncertain |= start is not None
                 opened = start = None
     return Totals(seconds, uncertain or start is not None or opened is not None)
+
+
+def status(store: EventStore, b: Binding, now: int) -> tuple[str, str]:
+    """Distinguish stale telemetry from an observed stopped machine."""
+    latest = store.latest(b)
+    if latest is None or now < latest.utc:
+        return "UNKNOWN", "UNKNOWN"
+    age = now - latest.utc
+    if age >= 65 * 60:
+        return "OFFLINE", "UNKNOWN"
+    if age >= 35 * 60:
+        return "STALE", "UNKNOWN"
+    return "ONLINE", "RUN" if latest.feedback & 1 else "STOP"
