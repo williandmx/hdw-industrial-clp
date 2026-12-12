@@ -4,6 +4,16 @@
 
 The selected scope is a custom board with its own LoRaWAN module. Earlier external RS485 radio proposals in the issue history are superseded. The commercial device shared across machines is the gateway. The radio accepts only a narrowly defined receipt for data already committed at the backend. An optional future HMI would require a separate display-only message specification and review. No route exists from the network to PLC writes or outputs.
 
+The custom board in the Linux bench owns acquisition, authentication and telemetry. The PLC owns machine control. The bench simulates the PLC on Linux to keep the same interface before any physical controller is purchased. See the alternatives in #17.
+
+| Decision criterion | Standalone MCU, outside this baseline | Custom board with PLC, selected for the bench |
+|---|---|---|
+| Local I/O and timing | Board needs isolated feedback, operational output drivers and qualified startup behavior for each interface | Existing or compact PLC acquires feedback and enforces the local lease. Verify serial latency and retained FIFO. |
+| Power and recovery | One device can timestamp transitions directly. Its failure affects sensing and permission together. | Two devices can reset separately. Retentive buffers and durable receipts are required at the boundary. |
+| Qualification and service | Custom I/O, fault behavior, EMC, harnesses and replacement procedures increase board validation work | Reuse qualified I/O and automation tooling where possible. Test PLC versions, field cabling, recovery and spares independently. |
+
+A standalone controller would require a new controls decision, design review and separate validation. Neither option assigns a safety function to the ordinary electronics. The [component schedule](components.csv) counts engineering units per stated basis. TBD groups require schematic capture or survey. A PLC alternative replaces the reference PLC. Shared assets depend on the installation survey.
+
 Start with a single fixed, nominal 24 V cabinet, one board per operator position and one PLC per machine. Count the 25 machines as 25 distinct station identities even when a PLC is shared. Each machine needs its own reader pair, holder switch, status signals, permission, counters, queue and session. Nearby machines may share a sufficiently sized PLC acting as the **only** client on one multidrop RS485 trunk. Each board is a server with a distinct unit ID. A radio outage does not remove local control.
 
 | Topology | Qualification criterion |

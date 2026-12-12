@@ -1,51 +1,51 @@
-reference,component,manufacturer_or_requirement,candidate,engineering_note
-U1,Station processor,STMicroelectronics,STM32F446RET6,LQFP64 with independent watchdog and HSE
-Y1,Processor crystal,Qualified crystal and load network,To select,Check oscillator margin and UART timing over temperature
-U2,Isolated PLC interface,Texas Instruments,ISOW1412,Half duplex with integrated isolated power and dedicated reference
-U3,Isolated serial QR interface,Analog Devices,ADM3252E,Check CSP-BGA assembly and isolated charge pump layout
-U4,LoRaWAN transceiver,Seeed Studio,Wio-E5-HF,Soldered AT module with approved antenna configuration
-U5,Credential frontend,NXP,PN5180 C3 or C4,Local SPI head with matched NFC loop
-U6,Credential secure module,NXP,MIFARE SAM AV3,HVQFN32 with I2C target mode and issuer provisioning
-U7,Device identity store,Microchip,ATECC608C,I2C version with reviewed provisioning profile
-U8,Durable staging and metadata,Infineon,FM25V20A-G,Industrial SOIC SPI FRAM
-U9,Event journal and cache,Winbond,W25Q128JVSIQ,SOP SPI NOR with sector reclamation and power-loss test
-U10,Calendar clock,Analog Devices,DS3231SN,Industrial grade backed by nonrechargeable cell
-BT1,RTC backup cell and holder,Temperature-rated primary cell,To select,No charging path
-U11,Input electronic protection,Texas Instruments,TPS26601,Coordinate OV and UV cutoff with fuse and transient suppression
-U12,Isolated intermediate converter,Traco Power,THD 15-2412WIN,Functional isolation with input filter and thermal derating
-U13,Retained logic regulator,Texas Instruments,TPS62132,Reverse-blocked buffered supply
-U14,Switched logic regulator,Texas Instruments,TPS62132,Radio and reader branch protection
-U15,Switched interface regulator,Texas Instruments,TPS62133,Isolated transceiver supply
-U16,Credential module regulator,Texas Instruments,TPS7A20,Select fixed 3.0 V option and check headroom
-U17,Early loss monitor,Texas Instruments,TPS3700,Detect upstream rail drop ahead of reservoir
-U18,Reset and external watchdog,Texas Instruments,TPS3828-33,Open-drain reset on retained rail
-U19,Signal translators and off-state isolation,Partial-power-down-safe logic,To select,Control backfeed between separately powered domains
-U20,Reservoir charge limiter and reverse blocking,Current-limited path and low-loss discharge,To select,Validate startup and recharge with upstream converter
-U21,Peripheral protection,Current-limited load switches,To select,Hardware shedding and independent branch faults
-F1,DC branch protection,Coordinated fuse and holder,To select,Verify breaking capacity and thermal coordination
-D1,Input surge suppressor,Bidirectional TVS,To select,Dimension for site waveforms and residual voltage
-D2,Field serial line protection,RS485-compatible protection network,To select,Coordinate TVS and pulse-rated impedances with cable exposure
-D3,Scanner line protection,Bipolar RS232-compatible clamp,To select,Return to isolated scanner domain
-D4,Antenna protection,Low-capacitance RF protection,To select,Validate insertion loss and matching
-C1,Energy reservoir,Low-ESR industrial capacitor,To select,Qualify effective capacitance and service life
-PASSIVES,Filters and decoupling,Voltage and temperature derated,To select,Include timing compensation charge pumps and inactive-state pulls
-TERM,Termination and bias,Selectable impedance and unpopulated bias,To select,Match measured trunk and peer polarization
-J1,Protected DC inlet,Keyed locking terminal,To select,Separate chassis bonding stud
-J2,PLC connection,Keyed shielded terminal,To select,Differential pair and isolated reference
-J4,QR connection,Keyed serial harness,To select,External supply through scanner vendor accessory
-J5,Credential head,Short keyed internal connector,To select,Matched antenna behind nonmetallic face
-J7,Local indication,Protected indicator harness,To select,Legend and buzzer driver
-J8,Restricted service access,Internal programming pads,To select,Voltage sense only with production access controls
-J10,Antenna launch,Impedance-controlled RF connector,To select,Approved antenna and cable
-S1,Holder contact,Omron,D2F-01FL,Protected dry contact wired directly to PLC
-HOLDER,Badge pocket,Custom single-card guide,To design,Full-depth actuator with independent mechanical stop
-CARD,Secure credential,NXP,MIFARE DESFire EV3,Provisioned application with diversified keys
-SCAN,QR scanner,Zebra,DS2208,Corded RS232 bench candidate with compatible power accessory
-IND,Feedback devices,Status LEDs and piezo buzzer,To select,Color-independent indication patterns
-CASE,Enclosure and mounting,Industrial protected operator station,To select,Strain relief grounding ingress control and revision label
-CAB,Field cables,Impedance-matched shielded twisted pair,To select,Allow accessible trunk termination
-PS,Protected cabinet supply,Site-approved extra-low-voltage DC,To select,Derate for cabinet temperature and simultaneous peak load
-PLC,Local controller,Schneider Electric,TM221C16T,Qualify RTU client timing and retained FIFO
-PLC-ALT,Alternate local controller,Delta,DVP14SS211T,Subject to protocol and retention qualification
-GW,LoRaWAN gateway,RAKwireless,RAK7268V2,Confirm regional variant and gateway bridge compatibility
-LAN,Gateway network,Protected PoE Ethernet and backup power,To select,Separate management network
+reference,component,manufacturer_or_requirement,candidate,engineering_note,basis,units_per_basis
+U1,Station processor,STMicroelectronics,STM32F446RET6,LQFP64 with independent watchdog and HSE,station,1
+Y1,Processor crystal,Qualified crystal and load network,To select,Check oscillator margin and UART timing over temperature,station,1
+U2,Isolated PLC interface,Texas Instruments,ISOW1412,Half duplex with integrated isolated power and dedicated reference,station,1
+U3,Isolated serial QR interface,Analog Devices,ADM3252E,Check CSP-BGA assembly and isolated charge pump layout,station,1
+U4,LoRaWAN transceiver,Seeed Studio,Wio-E5-HF,Soldered AT module with approved antenna configuration,station,1
+U5,Credential frontend,NXP,PN5180 C3 or C4,Local SPI head with matched NFC loop,station,1
+U6,Credential secure module,NXP,MIFARE SAM AV3,HVQFN32 with I2C target mode and issuer provisioning,station,1
+U7,Device identity store,Microchip,ATECC608C,I2C version with reviewed provisioning profile,station,1
+U8,Durable staging and metadata,Infineon,FM25V20A-G,Industrial SOIC SPI FRAM,station,1
+U9,Event journal and cache,Winbond,W25Q128JVSIQ,SOP SPI NOR with sector reclamation and power-loss test,station,1
+U10,Calendar clock,Analog Devices,DS3231SN,Industrial grade backed by nonrechargeable cell,station,1
+BT1,RTC backup cell and holder,Temperature-rated primary cell,To select,No charging path,station,1
+U11,Input electronic protection,Texas Instruments,TPS26601,Coordinate OV and UV cutoff with fuse and transient suppression,station,1
+U12,Isolated intermediate converter,Traco Power,THD 15-2412WIN,Functional isolation with input filter and thermal derating,station,1
+U13,Retained logic regulator,Texas Instruments,TPS62132,Reverse-blocked buffered supply,station,1
+U14,Switched logic regulator,Texas Instruments,TPS62132,Radio and reader branch protection,station,1
+U15,Switched interface regulator,Texas Instruments,TPS62133,Isolated transceiver supply,station,1
+U16,Credential module regulator,Texas Instruments,TPS7A20,Select fixed 3.0 V option and check headroom,station,1
+U17,Early loss monitor,Texas Instruments,TPS3700,Detect upstream rail drop ahead of reservoir,station,1
+U18,Reset and external watchdog,Texas Instruments,TPS3828-33,Open-drain reset on retained rail,station,1
+U19,Signal translators and off-state isolation,Partial-power-down-safe logic,To select,Control backfeed between separately powered domains,station,TBD
+U20,Reservoir charge limiter and reverse blocking,Current-limited path and low-loss discharge,To select,Validate startup and recharge with upstream converter,station,TBD
+U21,Peripheral protection,Current-limited load switches,To select,Hardware shedding and independent branch faults,station,TBD
+F1,DC branch protection,Coordinated fuse and holder,To select,Verify breaking capacity and thermal coordination,station,1
+D1,Input surge suppressor,Bidirectional TVS,To select,Dimension for site waveforms and residual voltage,station,1
+D2,Field serial line protection,RS485-compatible protection network,To select,Coordinate TVS and pulse-rated impedances with cable exposure,station,TBD
+D3,Scanner line protection,Bipolar RS232-compatible clamp,To select,Return to isolated scanner domain,station,TBD
+D4,Antenna protection,Low-capacitance RF protection,To select,Validate insertion loss and matching,station,1
+C1,Energy reservoir,Low-ESR industrial capacitor,To select,Qualify effective capacitance and service life,station,1
+PASSIVES,Filters and decoupling,Voltage and temperature derated,To select,Include timing compensation charge pumps and inactive-state pulls,station,TBD
+TERM,Termination and bias,Selectable impedance and unpopulated bias,To select,Match measured trunk and peer polarization,station,TBD
+J1,Protected DC inlet,Keyed locking terminal,To select,Separate chassis bonding stud,station,1
+J2,PLC connection,Keyed shielded terminal,To select,Differential pair and isolated reference,station,1
+J4,QR connection,Keyed serial harness,To select,External supply through scanner vendor accessory,station,1
+J5,Credential head,Short keyed internal connector,To select,Matched antenna behind nonmetallic face,station,1
+J7,Local indication,Protected indicator harness,To select,Legend and buzzer driver,station,1
+J8,Restricted service access,Internal programming pads,To select,Voltage sense only with production access controls,station,1
+J10,Antenna launch,Impedance-controlled RF connector,To select,Approved antenna and cable,station,1
+S1,Holder contact,Omron,D2F-01FL,Protected dry contact wired directly to PLC,station,1
+HOLDER,Badge pocket,Custom single-card guide,To design,Full-depth actuator with independent mechanical stop,station,1
+CARD,Secure credential,NXP,MIFARE DESFire EV3,Provisioned application with diversified keys,issued credential,1
+SCAN,QR scanner,Zebra,DS2208,Corded RS232 bench candidate with compatible power accessory,station,1
+IND,Feedback devices,Status LEDs and piezo buzzer,To select,Color-independent indication patterns,station,TBD
+CASE,Enclosure and mounting,Industrial protected operator station,To select,Strain relief grounding ingress control and revision label,station,1
+CAB,Field cables,Impedance-matched shielded twisted pair,To select,Allow accessible trunk termination,station,TBD
+PS,Protected cabinet supply,Site-approved extra-low-voltage DC,To select,Derate for cabinet temperature and simultaneous peak load,cabinet,TBD
+PLC,Local controller,Schneider Electric,TM221C16T,Qualify RTU client timing and retained FIFO,dedicated station pilot,1
+PLC-ALT,Alternate local controller,Delta,DVP14SS211T,Subject to protocol and retention qualification,alternative instead of PLC,1
+GW,LoRaWAN gateway,RAKwireless,RAK7268V2,Confirm regional variant and gateway bridge compatibility,pilot site,1
+LAN,Gateway network,Protected PoE Ethernet and backup power,To select,Separate management network,pilot site,TBD
