@@ -1,60 +1,52 @@
-# Industrial PLC telemetry for 25 machines
+# HDW B1 · standalone production monitoring for 25 machines
 
-A custom station board identifies the operator, reads a work-order QR code, exchanges data with a local programmable logic controller (PLC) over isolated RS485 and reports events over LoRaWAN. The operator keeps the badge in a holder while working. Only the PLC can grant operational permission. A deliberate local start and the machine's independent safety functions are still required.
+Each machine gets one custom I/O board with an ESP32-S3 controller. The operator keeps a badge in the holder, scans a work-order QR code and arms the station locally. The board checks the badge, holder, order and machine inputs before requesting operational permission. Run time follows measured RUN feedback. No external PLC is required.
 
-**Status.** Engineering proposal for fixed machines. All example identifiers are synthetic. The PLC program, site wiring, production firmware, PCB layout, RF approvals and machine safety validation remain engineering work. No machine connection is authorized by this design.
+**Engineering prototype for bench evaluation and quotation.** The stock image disables both outputs and the radio. The permission signal cannot initiate motion or perform a safety function. Keep the machine's local start, interlocks and protective functions independent. The board, readers, radio and each machine interface still need physical validation before deployment.
 
-```mermaid
-flowchart LR
-  Card["Badge in holder"] --> NFC["PN5180 / DESFire EV3"]
-  Card --> Sensor["Slot contact"]
-  Sensor --> PLC
-  NFC --> Board["Custom STM32 board<br/>RTC + FRAM + flash"]
-  QR["Serial QR reader"] --> Board
-  PLC["Local PLC<br/>Modbus RTU client"] <-->|"Isolated RS485"| Board
-  Signals["RUN / READY / FAULT<br/>Local controls"] --> PLC
-  PLC -->|"Operational permission"| Machine["Existing machine controls"]
-  Safety["Independent protective functions"] --> Machine
-  Board --> Radio["On-board Wio-E5-HF"]
-  Radio -->|"Class A uplinks"| GW["Commercial gateway"]
-  GW -->|"Basics Station"| NS["ChirpStack"]
-  NS -->|"MQTT"| Ingest["Event store + outbox"]
-  Ingest --> ERP["Tractus adapter"]
-  Ingest -.->|"Durable receipt only via network"| Radio
-```
+[KiCad carrier view](hardware/b1/assembly.png) · [Schematic](hardware/b1/HDW-B1.kicad_sch) · [100-board BOM](hardware/b1/BOM-100.csv) · [Plug-in kit and gateway](hardware/b1/peripherals.csv) · [RFQ](hardware/b1/RFQ.md)
 
-## Run the Linux bench
+## Try the complete software bench
 
-Use Git, GNU Make and Python 3.12 with venv. For MQTT also install Docker Engine with Compose v2, Bash, curl, OpenSSL 3 and envsubst. Start at the repository root.
+From the repository root on Linux, follow the [setup and verification guide](docs/quickstart-b1.md). The demo uses synthetic data and a loopback MQTT lab. No PCB or gateway is needed.
 
 ```bash
 make setup
-make check
+make b1-check
 make demo
-make lab-test
+make oee
 ```
 
-- `make check` validates the [A0 board profile](board/README.md), exports a pin map in `build/a0-nets.csv` and runs lint, types and tests. The [machine inventory](profiles/bench.toml) has synthetic identifiers for 25 stations.
-- `make demo` runs without a broker. For Docker only, run `docker compose run --rm app`. The disposable container keeps no report after exit.
-- `make lab-test` starts the [loopback lab](lab/README.md), verifies the ChirpStack HTTP and gateway mTLS endpoints and exercises the MQTT application topics. It leaves the lab running at [localhost](http://127.0.0.1:18080/). Use `make lab-down` to stop it without deleting its volumes. Private files under `lab/.local/` stay on the host.
-- Each host run creates a new `build/<run>/report.json`, a station journal per device and a final test database. To limit a run, use `.venv/bin/python -m src build/one-station --stations 1` with an unused output directory.
+Open the dashboard in [Portuguese](http://127.0.0.1:18081/?lang=pt) or [English](http://127.0.0.1:18081/?lang=en). A successful run produces 25 completed sessions, 5,073 parts, 112 rejects and **73.50% fleet OEE**. The last simulated heartbeat shows all machines stopped. Use Ctrl+C to close the dashboard and `make lab-down` to stop the containers without deleting data.
 
-### What success looks like
+## How the station works
 
-The [simulator](src/README.md) checks a synthetic badge and QR, exercises RTU reads and writes, measures 15 and 30 minutes of RUN with a one-minute pause, and withdraws the grant when the badge is removed before the last measured stop. Each station commits eight events while offline. After reopening the journal the fixture delivers a duplicate and a gap, then checks that the cumulative receipt releases exactly the committed records. Expected results are 2,700 measured seconds, eight unique events and zero pending entries per station. A separate heartbeat reports the final observed STOP. The connectivity and feedback fields describe only the latest trusted heartbeat. Replayed production history has a separate cursor and never refreshes this status. Tests distinguish loss of coverage from stopped equipment.
+```mermaid
+flowchart LR
+    Badge["PN532 badge reader"] -->|UART| B1["B1 station"]
+    QR["GM60 work-order scanner"] -->|UART| B1
+    Inputs["RUN · READY · FAULT · HOLDER<br/>PIECE · REJECT · END · ARM"] --> B1
+    B1 -->|PERMIT and ALARM| Interface["Existing machine interface"]
+    B1 -->|UART| Modem["LoRaWAN Class A"]
+    Modem -->|Uplinks| Gateway["Commercial gateway"]
+    Gateway -->|Basics Station| Network["ChirpStack"]
+    Network -->|MQTT| Store["Collector and SQLite"]
+    Store --> OEE["Read-only OEE dashboard"]
+    Store -.->|Persistence receipts via network| Modem
+```
 
-The synthetic reader supplies already authenticated identity evidence and an in-memory policy. The simulation uses one PLC epoch per installation and models the final persistence boundary with SQLite. It injects ChirpStack-shaped JSON at the application broker. It does not provision real devices, send RF, exercise an actual PLC scan, perform DESFire cryptography, simulate electrical power interruption or contact Tractus. Do not use the lab credentials or role permissions for field deployment.
+The station journals events locally. Removing the badge withdraws the permission request. If RUN remains active, elapsed operating time continues until measured stop. Downlinks acknowledge stored events only. The badge implementation identifies a UID and does not provide cryptographic proof of identity.
 
-## Engineering package
+## Engineering workstreams
 
-| Question | Reference |
-|---|---|
-| How are the badge, QR code, PLC and radio separated? | [Station design and rollout](docs/station.md) |
-| Which components, rails, pins and protections need review? | [Board design](docs/hardware.md) and [component list](docs/components.csv) |
-| Which signals and decisions belong to automation? | [PLC handoff](docs/automation.md) |
-| Which registers, events and receipts cross each interface? | [Wire contract and recovery](docs/protocol.md) |
-| How is the gateway dimensioned and commissioned? | [LoRaWAN profile](docs/radio.md) |
-| How are events turned into reliable work-order hours? | [Ingestion, reporting and Tractus](docs/cloud.md) |
-| What evidence is needed before rollout? | [Acceptance plan](docs/acceptance.md) and [survey template](docs/survey.csv) |
+| Area | Start here |
+| --- | --- |
+| PCB and quotation for 100 units | [KiCad project](hardware/b1/HDW-B1.kicad_pro) · [PCB layout](hardware/b1/HDW-B1.kicad_pcb) · [Hardware guide](docs/hardware-b1.md) · [Export script](hardware/b1/export.sh) |
+| Embedded control and event storage | [Firmware guide](docs/firmware-b1.md) · [Station logic](firmware/include/station.hpp) |
+| QR code and badge readers | [Serial interfaces](docs/readers-b1.md) · [Reader drivers](firmware/include/readers.hpp) |
+| LoRaWAN, gateway and collection | [Network guide](docs/network-b1.md) · [ChirpStack decoder](radio/decoder.js) · [Synthetic registry](radio/bench.toml) |
+| Production reporting | [OEE configuration and formulas](docs/oee-b1.md) · [Read-only API](src/api/oee.py) |
 
-Use [CONTRIBUTING.md](CONTRIBUTING.md) for changes. Keep installation data, credentials, badge identifiers and actual work orders outside this public repository.
+For pricing, review the hardware guide and generate `build/HDW-B1-RFQ-100.zip` with `bash hardware/b1/export.sh`. Keep a quotation for 100 boards separate from approval to fabricate a production lot. A 25-machine installation uses 25 individually configured stations.
+
+The [A0 archive](docs/a0.md) retains the earlier PLC, Modbus and RS485 study and its offline Docker fixture. A0 profiles and wire formats are incompatible with B1. See [CONTRIBUTING.md](CONTRIBUTING.md) for changes. Keep real identifiers, plans, credentials and installation data private.
