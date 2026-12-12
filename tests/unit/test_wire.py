@@ -64,3 +64,30 @@ def test_counter_wrap_and_unknown_intervals() -> None:
     ):
         assert account([OPEN, START, stop, END]) == Totals(0, True)
     assert account([OPEN, START]) == Totals(0, True)
+
+
+@pytest.mark.parametrize("feedback", [0x301, 0x303, 0x305])
+def test_unqualified_run_receives_no_credit(feedback: int) -> None:
+    assert account([OPEN, replace(START, feedback=feedback), STOP, END]) == Totals(
+        0, True
+    )
+
+
+def test_removal_prevents_a_new_run_until_reauthorization() -> None:
+    loss = replace(START, kind=Kind.BADGE_LOSS, feedback=0)
+    events = [
+        OPEN,
+        loss,
+        replace(START, seq=3),
+        replace(STOP, seq=4),
+        replace(END, seq=5),
+    ]
+    assert account(events) == Totals(0, True)
+    loss_during_run = replace(loss, seq=3, feedback=0x301, utc=START.utc + 10)
+    events = [OPEN, START, loss_during_run, replace(STOP, seq=4), replace(END, seq=5)]
+    assert account(events) == Totals(2700, False)
+    next_session = [
+        replace(e, seq=e.seq + 5, utc=e.utc + 3000, run_s=e.run_s + 2700)
+        for e in (OPEN, START, STOP, END)
+    ]
+    assert account(events + next_session) == Totals(5400, False)

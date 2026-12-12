@@ -84,6 +84,7 @@ def account(history: list[Event]) -> Totals:
     """Sum only complete validated RUN pairs, never time between messages."""
     seconds = 0
     uncertain = False
+    withdrawn = False
     opened = start = None
     for index, e in enumerate(history, 1):
         if (
@@ -98,12 +99,16 @@ def account(history: list[Event]) -> Totals:
             if opened:
                 uncertain = True
             opened, start = e, None
+            withdrawn = False
+        elif e.kind in (Kind.BADGE_LOSS, Kind.FAULT):
+            # Preserve the active segment up to measured RUN_OFF, never a new start.
+            withdrawn = True
         elif e.kind in (Kind.RUN_ON, Kind.RUN_OFF, Kind.SESSION_END):
             if not opened or e.context != opened.context or e.epoch != opened.epoch:
                 uncertain = True
                 opened = start = None
             elif e.kind == Kind.RUN_ON:
-                if start:
+                if start or withdrawn or e.feedback & 0b110 != 0b110:
                     uncertain = True
                     opened = start = None
                 else:
