@@ -1,4 +1,14 @@
-# HDW B1 · standalone production monitoring for 25 machines
+# HDW industrial station • B2 / STM32H563
+
+**Disconnected engineering prototype. Do not connect to a machine.** One four-layer board per station integrates eight 24 V PNP inputs, operational relay contacts, serial readers, retained counters and a LoRaWAN modem interface. The default monitor firmware keeps relay requests low and RF disabled. Leave JP1 open. Independent prevention of motion is required even with permanently closed contacts.
+
+[KiCad project](hardware/b2/HDW-B2.kicad_pro) · [Hardware and pinout](docs/hardware-b2.md) · [Relay inhibit](docs/power-b2.md) · [Firmware](docs/firmware-b2.md) · [Retained data and OEE](docs/data-b2.md) · [Validation](docs/validation-b2.md) · [100-board estimate and RFQ](hardware/b2/RFQ.md)
+
+[![B2 board rendered in KiCad](hardware/b2/assembly.png)](hardware/b2/assembly.png)
+
+Run `make setup`, then `make b2-check` and `make b2-budget`. See the [Linux dependencies and firmware profiles](docs/firmware-b2.md). Keep the B1 and B2 harnesses, binaries and power procedures separate. B2 shares the version 2 radio and OEE backend with B1.
+
+## B1 reference implementation · ESP32-S3
 
 Each machine gets one custom I/O board with an ESP32-S3 controller. The operator keeps a badge in the holder, scans a work-order QR code and arms the station locally. The board checks the badge, holder, order and machine inputs before requesting operational permission. Run time follows measured RUN feedback. No external PLC is required.
 

@@ -1,0 +1,63 @@
+mpn,manufacturer,value,references,per_board,qty_100,technology,footprint,usd_each,basis,source
+0468001.NR,Littelfuse,1A 63V T,F101 F102,2,200,SMT,Fuse:Fuse_1206_3216Metric,0.36000,Planning allowance,
+0468002.NR,Littelfuse,2A 63V T,F100,1,100,SMT,Fuse:Fuse_1206_3216Metric,0.36000,Planning allowance,
+1715721,Phoenix Contact,MKDS 2P,J1 J2 J3 J4 J5 J6 J7 J8 J11 J9 J10,11,1100,THT,"TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",0.97600,TrustedParts USD 1000,https://www.trustedparts.com/en/search/1715721
+1N4148W-7-F,Diodes Inc.,1N4148W,D103 D104,2,200,SMT,Diode_SMD:D_SOD-123,0.05000,Planning allowance,
+61300211121,Wurth Elektronik,LINK 1x02,JP1,1,100,THT,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,0.12000,Planning allowance,
+61300611121,Wurth Elektronik,SWD 1x06,J12,1,100,THT,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,0.19000,Planning allowance,
+AO3400A,Alpha & Omega Semiconductor,AO3400A,Q101 Q102 Q103,3,300,SMT,Package_TO_SOT_SMD:SOT-23,0.11000,Planning allowance,
+AO3401A,Alpha & Omega Semiconductor,AO3401A,Q100,1,100,SMT,Package_TO_SOT_SMD:SOT-23,0.13000,Planning allowance,
+B3F-1000,Omron,REARM,SW100,1,100,THT,Button_Switch_THT:SW_PUSH_6mm_H4.3mm,0.23000,Planning allowance,
+B4B-XH-A(LF)(SN),JST,XH 4P,J14 J15 J16 J17,4,400,THT,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,0.23000,Planning allowance,
+BLM31PG121SN1L,Murata,120R HF,FB100,1,100,SMT,Inductor_SMD:L_1206_3216Metric,0.09000,Planning allowance,
+EEU-FR1C101,Panasonic,100u 16V,C109 C110,2,200,THT,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,0.26000,Planning allowance,
+EEU-FR1H102,Panasonic,1000u 50V,C104,1,100,THT,Capacitor_THT:CP_Radial_D16.0mm_P7.50mm,1.65000,Planning allowance,
+G5V-2-H1-DC5,Omron,G5V-2-H1 DC5,K1 K2,2,200,THT,HDW:Relay_DPDT_Omron_G5V-2_D1,3.26930,DigiKey USD 100,https://www.digikey.com/en/products/detail/omron-electronics-inc-emc-div/G5V-2-H1-DC5/277844
+GRM21A5C1H221JA01D,Murata,220p,C40 C41 C42,3,300,SMT,Capacitor_SMD:C_0805_2012Metric,0.03500,Planning allowance,
+GRM21BR61A106KE19L,Murata,10u,C32 C33 C34 C35 C107 C108,6,600,SMT,Capacitor_SMD:C_0805_2012Metric,0.08500,Planning allowance,
+GRM21BR61C475KA88L,Murata,4u7,C26,1,100,SMT,Capacitor_SMD:C_0805_2012Metric,0.08000,Planning allowance,
+GRM21BR71C105KA01L,Murata,1u,C23 C102 C122,3,300,SMT,Capacitor_SMD:C_0805_2012Metric,0.04500,Planning allowance,
+GRM21BR71C224KA01L,Murata,220n,C121,1,100,SMT,Capacitor_SMD:C_0805_2012Metric,0.04000,Planning allowance,
+GRM21BR71C225KA12L,Murata,2u2,C27 C28,2,200,SMT,Capacitor_SMD:C_0805_2012Metric,0.07000,Planning allowance,
+GRM21BR71H104KA01L,Murata,100n,C9 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21 C22 C24 C25 C29 C30 C31 C36 C43 C37 C44 C38 C45 C39 C111 C112 C113 C114 C115 C116 C117 C118 C119 C120 C123,37,3700,SMT,Capacitor_SMD:C_0805_2012Metric,0.02200,Planning allowance,
+GRM21BR72A103KA01L,Murata,10n,C1 C2 C3 C4 C5 C6 C7 C8,8,800,SMT,Capacitor_SMD:C_0805_2012Metric,0.05000,Planning allowance,
+GRM21BR72A104KA01L,Murata,100n HV,C100 C101 C103 C105 C106,5,500,SMT,Capacitor_SMD:C_0805_2012Metric,0.08000,Planning allowance,
+ISO1211DR,Texas Instruments,ISO1211,U1 U2 U3 U4 U5 U6 U7 U8,8,800,SMT,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,0.78170,DigiKey USD 100,https://www.digikey.com/en/products/detail/texas-instruments/ISO1211DR/8105758
+MB85RS4MTYPF-G-BCERE1,RAMXEED,512KiB FRAM,U10,1,100,SMT,Package_SO:SOIC-8_5.3x5.3mm_P1.27mm,18.01700,DigiKey USD 100,https://www.digikey.com/en/products/detail/ramxeed/MB85RS4MTYPF-G-BCERE1/13539951
+MF-MSMF035/33X-2,Bourns,PTC 0.35A,F1 F2 F3 F4,4,400,SMT,HDW:Bourns_MF-MSMF035_33X,0.29000,Planning allowance,
+MMA02040C1001FB300,Vishay,1K,R1 R2 R3 R4 R5 R6 R7 R8,8,800,SMT,Resistor_SMD:R_MiniMELF_MMA-0204,0.10000,Planning allowance,
+RC0805FR-07100KL,Yageo,100K,R121 R132,2,200,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC0805FR-07100RL,Yageo,100R,R21 R22 R23,3,300,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC0805FR-0710KL,Yageo,10K,R17 R18 R19 R103 R105 R108 R109 R110 R111 R113 R114 R115 R116 R117 R118 R119 R139 R120 R130 R131 R135 R136,22,2200,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC0805FR-07121KL,Yageo,121K,R102,1,100,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC0805FR-071KL,Yageo,1K,R24 R25 R26,3,300,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC0805FR-07220RL,Yageo,220R,R133 R134,2,200,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC0805FR-07249KL,Yageo,249K,R104,1,100,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC0805FR-072K2L,Yageo,2K2,R129 R137 R138,3,300,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC0805FR-0733RL,Yageo,33R,R20 R33 R34,3,300,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC0805FR-07412KL,Yageo,412K,R112,1,100,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC0805FR-0747KL,Yageo,47K,R27 R30 R28 R31 R29 R32 R122 R123 R124 R125 R126 R127 R128,13,1300,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC0805FR-074K7L,Yageo,4K7,R35 R36,2,200,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC0805FR-07562RL,Yageo,562R,R9 R10 R11 R12 R13 R14 R15 R16,8,800,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC0805FR-078K06L,Yageo,8K06,R106,1,100,SMT,Resistor_SMD:R_0805_2012Metric,0.01000,Planning allowance,
+RC1206FR-0710KL,Yageo,10K,R100 R101 R107,3,300,SMT,Resistor_SMD:R_1206_3216Metric,0.01000,Planning allowance,
+S1A-13-F,Diodes Incorporated,S1A,D14,1,100,SMT,Diode_SMD:D_SMA,0.09000,Planning allowance,
+S3M-13-F,Diodes Inc.,S3M,D101,1,100,SMT,Diode_SMD:D_SMC,0.16000,Planning allowance,
+SMAJ33CA,Bourns,SMAJ33CA,D1 D2 D3 D4 D5 D6 D7 D8,8,800,SMT,Diode_SMD:D_SMA,0.21000,Planning allowance,
+SMCJ30CA,Bourns,SMCJ30CA,D100,1,100,SMT,Diode_SMD:D_SMC,0.52000,Planning allowance,
+SN74HCS02PWR,Texas Instruments,74HCS02,U107,1,100,SMT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,0.35000,Planning allowance,
+SN74HCS08PWR,Texas Instruments,74HCS08,U109,1,100,SMT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,0.35000,Planning allowance,
+SN74HCS21PWR,Texas Instruments,74HCS21,U106,1,100,SMT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,0.35000,Planning allowance,
+SN74HCS74PWR,Texas Instruments,74HCS74,U108,1,100,SMT,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,0.35000,Planning allowance,
+SN74LVC2G17DBVR,Texas Instruments,LVC2G17,U12 U13 U14,3,300,SMT,Package_TO_SOT_SMD:SOT-23-6,0.26000,Planning allowance,
+SS16-13-F,Diodes Inc.,SS16,D102,1,100,SMT,Diode_SMD:D_SMA,0.11000,Planning allowance,
+STM32H563VIT6,STMicroelectronics,STM32H563VIT6,U9,1,100,SMT,Package_QFP:LQFP-100_14x14mm_P0.5mm,6.16030,DigiKey USD 100 (TR packaging proxy),https://www.digikey.com/en/products/detail/stmicroelectronics/STM32H563VIT6TR/21348942
+TPD2E2U06DCKR,Texas Instruments,TPD2E2U06,D10 D11 D12 D13,4,400,SMT,Package_TO_SOT_SMD:SOT-323_SC-70,0.18000,Planning allowance,
+TPS26600PWPR,Texas Instruments,TPS26600,U100,1,100,SMT,Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3x3mm,2.51080,DigiKey USD 100,https://www.digikey.com/en/products/detail/texas-instruments/TPS26600PWPR/6199305
+TPS3430WDRCR,Texas Instruments,TPS3430,U105,1,100,SMT,Package_SON:VSON-10-1EP_3x3mm_P0.5mm_EP1.65x2.4mm,1.44490,DigiKey USD 100,https://www.digikey.com/en/products/detail/texas-instruments/TPS3430WDRCR/9597845
+TPS3808G01DBVR,Texas Instruments,TPS3808G01,U104,1,100,SMT,Package_TO_SOT_SMD:SOT-23-6,1.16430,DigiKey USD 100,https://www.digikey.com/en/products/detail/texas-instruments/TPS3808G01DBVR/666712
+TPS3808G33DBVR,Texas Instruments,TPS3808G33,U101 U110 U111,3,300,SMT,Package_TO_SOT_SMD:SOT-23-6,1.09840,DigiKey USD 100,https://www.digikey.com/en/products/detail/texas-instruments/TPS3808G33DBVR/666727
+TPS3808G50DBVR,Texas Instruments,TPS3808G50,U102 U103,2,200,SMT,Package_TO_SOT_SMD:SOT-23-6,1.09840,DigiKey USD 100,https://www.digikey.com/en/products/detail/texas-instruments/TPS3808G50DBVR/666729
+TSR 1-4833WI,TRACO Power,TSR 1-4833WI,PS101,1,100,THT,HDW:TSR_1WI_Straight,16.01970,DigiKey USD 100,https://www.digikey.com/en/products/detail/traco-power/TSR-1-4833WI/10438375
+TSR 1-4850WI,TRACO Power,TSR 1-4850WI,PS100,1,100,THT,HDW:TSR_1WI_Straight,16.01970,DigiKey USD 100,https://www.digikey.com/en/products/detail/traco-power/TSR-1-4850WI/10438384
+W25Q64JVSSIQ,Winbond,8MiB NOR,U11,1,100,SMT,Package_SO:SOIC-8_5.3x5.3mm_P1.27mm,2.33110,DigiKey USD 100 (TR packaging proxy),https://www.digikey.com/en/products/detail/winbond-electronics/W25Q64JVSSIQ-TR/5803993

@@ -1,0 +1,7 @@
+# Only the B2 storage/network sources live under data/. Keep private payloads ignored.
+!data/
+data/*
+!data/Makefile
+!data/*.hpp
+!data/*.cpp
+!data/*.py
