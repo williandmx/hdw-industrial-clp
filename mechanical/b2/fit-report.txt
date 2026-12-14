@@ -1,0 +1,110 @@
+HDW B2.0   /   Independent mechanical fit review
+14 December 2026   |   Disconnected prototype   |   All dimensions in mm
+
+RESULT
+
+The supplied base and lid pass the nominal geometric checks below. The
+design can proceed to printing a test set and fitting a physical sample.
+There has been no physical fit, thermal, flammability, retention, vibration
+or ingress test. No environmental rating or machinery use is authorized.
+
+SCOPE
+
+The review used the actual KiCad board, its STEP and GLB exports and the
+separate enclosure STEP files. OpenCascade via OCP 8.0.1.1 evaluated solid
+intersections independently of the design generator. Intersection amounts
+are volumes. The numerical flag threshold was 0.00001 cubic millimetres.
+The mechanical inputs are identified at the end of this report.
+
+Coordinates below are relative to the upper-left corner of the 180 x 160
+PCB in plan view, X right and Y down. Absolute Z is measured upward from
+the enclosure floor exterior. The PCB underside is at Z 12.0 and its top
+at Z 13.6. The enclosure STEP uses negative Y for positions below the PCB
+origin. The detailed inspection log uses Z relative to the PCB top.
+
+SHAPE AND SEATING
+
+- Both shells are valid single solids. Assembled outer envelope
+  208 x 192 x 53.6. No common material between the two halves.
+- Neither the full 1.6 thick PCB blank nor its vertical insertion sweep
+  intersects the base. The sweep also clears with a 0.5 margin on each
+  of the four edges. This check assumes that the lid is removed.
+- All four PCB pilot bores accept a diameter 4.0 test cylinder 7.4 deep.
+  Mounting coordinates agree with the four diameter 3.2 NPTH holes at
+  (16.5, 3.8), (175, 4.3), (16.5, 155.5), (175, 155.5).
+- The PCB takes four M2.5 x 8 screws and insulating washers, OD 6.0
+  and thickness 0.5, seated on the top of the PCB. The 3.2 NPTH holes
+  provide 0.35 nominal radial clearance around the M2.5 shanks. The
+  centered washer at H1 has a 0.8 edge margin. The KiCad footprint name
+  M3 NPTH identifies the original clearance hole. Use M2.5 screws in
+  those holes for this enclosure. Head and tool access
+  were additionally screened with conservative diameter 7 envelopes.
+- With an under-head length of 8.0, the PCB screw passes through 0.5
+  of washer and 1.6 of PCB material before projecting 5.9 into the post.
+  Its tip at Z 6.1 leaves 1.5 to the floor of the empty pilot bore at
+  Z 4.6. Verify actual insert bore depth and thread engagement. Check
+  the complete printed pattern and insert centering. Start all four
+  screws loosely before tightening. Do not flex the PCB to force a fit.
+- The power converter tails extend 2.5 below the nominal board underside,
+  giving 6.3 clearance to the 3.2 floor. Verify actual trimmed leads.
+
+COMPONENTS AND CONNECTORS
+
+- The STEP and GLB translations and orientations match for all 223 fitted
+  components. Axis-aligned component envelopes expanded by 0.5 on each
+  side cleared the case. Capacitor envelopes were corrected before adding
+  that margin because the generic KiCad bodies are shorter than the BOM.
+- The nominal Panasonic EEU-FR1H102 body is diameter 16 x 25. Its height
+  in the GLB is 16. The check conservatively used 27 plus 0.5 above the
+  board. The resulting minimum separation to the lid was 7.742, including
+  ribs. The two EEU-FR1C101 bodies measure diameter 5 x 11. Their model
+  height of 5 was raised to 13 plus 0.5 for the check.
+- All 22 terminal routes cleared using diameter 3.0 straight cylinders at
+  3.75 above board top. These dimensions describe the free case passage,
+  not a terminal wire specification. All 22 diameter 5.0 screwdriver
+  access cylinders cleared the base with the cover removed.
+- All four JST plug envelopes (9 wide x 14 long, extending to 14 above
+  the board) cleared. Sixteen trial leads of diameter 2.0 with a 7 bend
+  radius and horizontal exit at absolute Z 31.9 cleared both shells.
+  Verify the purchased harness, permitted bend radius and strain relief.
+- A 2.5 x 1.0 tie strip cleared each of the four raised saddle tunnels.
+  The tie head and tension require physical checks. Do not pull wires
+  down sharply at the connector or trap them at the seam.
+
+MOUNTING HARDWARE
+
+- Panel holes at X 32 and 148, Y -7.25 and 167.25 clear diameter 4.0
+  shafts and diameter 9.0 heads, height 4.0, with diameter 9.0 tool access
+  in the empty tray. The shortened alignment lips clear the heads.
+- Rail points at X 35 and 145, Y 65.125 and 94.875 clear diameter 3.51
+  number 6 shafts and diameter 8.0 heads, height 4.0, in the empty tray.
+  Both head types have 4.8 vertical clearance to the board underside.
+  Install the chosen mounting hardware before the PCB. The mating clip,
+  thread engagement and pull strength require a separate physical check.
+- Reserve the four M3 x 35 flat head 90 degree screws for the lid only.
+  All cover fastener paths have clear diameter 3.0 shank envelopes.
+  A 90 degree cone with diameter 6.72 sits at Z 53.36, 0.24 below the
+  outer surface. With a 35.0 overall screw length this places its tip
+  at Z 18.36, 5.24 into the base post. Verify the actual screw head,
+  insert and printed countersink.
+  The pilot holes and access paths were checked in the bare printed
+  design. Printed dimensions, screw preload and insert retention remain
+  unverified.
+
+REFERENCE DRAWINGS
+
+Panasonic EEUFR1H102
+https://na.industrial.panasonic.com/products/capacitors/aluminum-electrolytic-capacitors/aluminum-electrolytic-capacitors-radial-lead-type/series/83367/model/83735
+Panasonic EEUFR1C101
+https://na.industrial.panasonic.com/products/capacitors/aluminum-electrolytic-capacitors/lineup/aluminum-electrolytic-capacitors-radial-lead-type/series/83367/model/83641
+JST XH
+https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+
+SHA-256 OF INPUT FILES
+
+33378f4599c33d2f51e9adacc87ee6e22fab4801422724659f32c249731a9f56  hardware/b2/HDW-B2.kicad_pcb
+f05b16ed57b063f5e59b33c441be469e899a2004c34485c2041853b1ed7f8599  build/B2-100/3D/HDW-B2.step
+6edada1c351ae8297d0d0da572c4094e5d429bade8a5c25609f817d78866ee4c  build/B2-100/3D/HDW-B2.glb
+65608867596d7faa3406dcc62832b5a3fff0d7168c6bfd682d09ab4e6904bf03  mechanical/b2/model/base.step
+ea5c0abccafa98139bbde28d35102a16d84076a3cb13fbe74462a4867b5284fc  mechanical/b2/model/case.step
+8affeb9372f3e2fb56eb5ee62f16ebedc475abb3d57d3713f145aa7951cc14d4  mechanical/b2/model/lid.step

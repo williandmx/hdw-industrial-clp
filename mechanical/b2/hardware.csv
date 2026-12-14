@@ -1,0 +1,10 @@
+Purpose,Item,Count_per_case,Count_100,Condition
+PCB retention,M2.5 x 8 pan head screw (head OD up to 6 mm),4,400,Required
+PCB retention,Insulating washer 2.7 x 6 x 0.5 mm,4,400,Required
+PCB retention,ruthex RX-M2.5x5.7 heat-set insert,4,400,Verify pilot and installed fit on gauge first
+Cover retention,M3 x 35 countersunk 90 degree socket screw (head OD up to 6.72 mm),4,400,Required
+Cover retention,ruthex RX-M3x5.7 heat-set insert,4,400,Verify pilot and installed fit on gauge first
+Harness management,Tie 2.5 x 1 mm maximum strip section,4,400,Verify tie head and cable bend
+Marking,Printed matte polyester adhesive 180 x 160 mm,1,100,One per cover
+Panel option,M4 flat underside pan head fastener (head OD up to 9 mm and height up to 4 mm),4,400,Length and locking system by actual panel
+Rail option,Hammond 1427DINCLIP kit including two clips and four supplied screws,1,100,Alternative to the panel fasteners

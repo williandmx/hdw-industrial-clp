@@ -4,6 +4,8 @@
 
 [KiCad project](hardware/b2/HDW-B2.kicad_pro) · [Hardware and pinout](docs/hardware-b2.md) · [Relay inhibit](docs/power-b2.md) · [Firmware](docs/firmware-b2.md) · [Retained data and OEE](docs/data-b2.md) · [Validation](docs/validation-b2.md) · [100-board estimate and RFQ](hardware/b2/RFQ.md)
 
+[3D-printable enclosure for B2](mechanical/b2/README.md) · [Tray](mechanical/b2/print/base.3mf) · [Hood](mechanical/b2/print/lid.3mf) · [Mounting hardware](mechanical/b2/hardware.csv)
+
 [![B2 board rendered in KiCad](hardware/b2/assembly.png)](hardware/b2/assembly.png)
 
 Run `make setup`, then `make b2-check` and `make b2-budget`. See the [Linux dependencies and firmware profiles](docs/firmware-b2.md). Keep the B1 and B2 harnesses, binaries and power procedures separate. B2 shares the version 2 radio and OEE backend with B1.
