@@ -1,0 +1,2 @@
+# Preserve CAD kernel output and the checksums in the fit report.
+*.step binary
